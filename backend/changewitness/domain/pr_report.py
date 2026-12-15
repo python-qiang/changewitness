@@ -211,7 +211,7 @@ RISK_LABEL = {"high": "🔴 高", "medium": "🟡 中", "low": "🟢 低"}
 
 def short(qualname: str) -> str:
     """httpx._client.Client.send -> Client.send; httpx._api.get -> _api.get (the last two parts)."""
-    return ".".join(qualname.split(".")[-2:])
+    return ".".join(qualname.rsplit(".", 2)[-2:])
 
 
 def pytest_ids(tests: list[str], tests_dir: str = "tests") -> list[str]:
