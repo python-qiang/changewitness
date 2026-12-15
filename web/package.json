@@ -1,0 +1,39 @@
+{
+  "name": "changewitness-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev -H 127.0.0.1 -p 3000",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "start": "NEXT_TELEMETRY_DISABLED=1 next start -H 127.0.0.1 -p 3000",
+    "start:standalone": "cp -r .next/static .next/standalone/.next/ && NEXT_TELEMETRY_DISABLED=1 node .next/standalone/server.js",
+    "typecheck": "tsc --noEmit",
+    "gen:api": "openapi-typescript ../backend/openapi.json -o lib/api-types.ts",
+    "test": "node scripts/lockfile.mjs check && vitest run",
+    "e2e": "playwright test",
+    "lock:fix": "node scripts/lockfile.mjs fix"
+  },
+  "dependencies": {
+    "highlight.js": "11.11.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "rehype-highlight": "7.0.2",
+    "remark-gfm": "4.0.1",
+    "server-only": "0.0.1",
+    "streamdown": "2.8.3",
+    "unist-util-visit": "5.2.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/hast": "3.0.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
