@@ -49,7 +49,7 @@ def parse_unified_diff(text: str) -> list[FileChange]:
                 current.old_lines.add(
                     max(old - 1, 1)
                 )  # an insertion belongs to the code just before it
-            elif line.startswith(" ") or line == "":
+            elif line.startswith(" ") or not line:
                 old += 1
     if not files or not any(f.old_lines for f in files):
         raise DiffRejected("not a unified diff (no +++ file header with @@ hunks)")
